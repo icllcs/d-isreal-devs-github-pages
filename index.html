@@ -1,0 +1,72 @@
+---
+layout: default
+scripts:
+  - /assets/js/profile.js
+---
+{% assign dev = site.developer %}
+<section class="hero">
+  <div class="wrap profile">
+    <div class="avatar" id="avatar" data-github-user="{{ dev.github_user }}">{% assign words = dev.name | split: " " %}{{ words[0] | slice: 0 | upcase }}{% if words.size > 1 %}{{ words[1] | slice: 0 | upcase }}{% endif %}</div>
+    <div class="profile-text">
+      <p class="eyebrow">Isreal Consulting · Developer</p>
+      <h1>{{ dev.name }}</h1>
+      <p class="lead" id="bio">Full-stack developer building web-based SaaS products, mobile apps, VOIP tooling, and web and app hosting infrastructure.</p>
+      <ul class="chips">
+        {% for l in dev.languages %}<li>{{ l }}</li>
+        {% endfor %}
+      </ul>
+      <div class="actions">
+        <a class="btn btn-primary" href="{{ site.github_url }}" target="_blank">
+          {% include icon-github.html %}
+          View on GitHub
+        </a>
+        <a class="btn btn-light" href="#repos-section">Browse repositories</a>
+        <a class="btn btn-light" href="https://github.devs.icllc.cc/#developers">← All developers</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>About</h2>
+      </div>
+    </div>
+    <div class="about">
+      <div class="about-text">
+        <p>Jacob works across the full stack at Isreal Consulting, from front-end UI and UX to back-end services and cloud infrastructure. His work covers VOIP integrations, hosting platforms, and custom web applications.</p>
+        <p>The repositories below are his public projects, most recently updated first.</p>
+      </div>
+      <div class="card">
+        <ul class="facts">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><span><strong>Isreal Consulting, LLC</strong></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><span>Full-stack · UI/UX · Cloud</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg><span><strong id="repo-count">–</strong> public repositories</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><a href="https://www.icllc.cc/" target="_blank">www.icllc.cc</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="repos-section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>Repositories</h2>
+        <p>His latest public repositories, most recently updated first.</p>
+      </div>
+      <a class="btn btn-light" href="{{ site.github_url }}?tab=repositories" target="_blank">All on GitHub →</a>
+    </div>
+    <div class="grid"
+         data-repos-api="https://api.github.com/users/{{ dev.github_user }}/repos?per_page=100&type=owner&sort=updated"
+         data-max="{{ site.max_repos }}"
+         data-exclude='{{ site.exclude_repos | jsonify }}'
+         data-fallback="{{ site.github_url }}?tab=repositories"
+         data-count-target="repo-count">
+      <p class="status">Loading repositories…</p>
+    </div>
+  </div>
+</section>

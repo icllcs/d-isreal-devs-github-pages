@@ -1,0 +1,60 @@
+# Site: https://d-isreal.github.devs.icllc.cc/
+# Repo: https://github.com/d-isreal/d-isreal-devs-github-pages
+
+title: "David Isreal — Isreal Consulting Developers"
+description: "David Isreal: developer at Isreal Consulting. Projects and public repositories."
+logo: "https://www.icllc.cc/images/logo.png"
+brand_url: "https://github.devs.icllc.cc/"
+
+# Developer profile.
+developer:
+  name: David Isreal
+  github_user: d-isreal
+  languages:
+    - HTML
+    - PHP
+    - PowerShell
+    - Scripting
+
+github_url: "https://github.com/d-isreal"
+
+# How many of the most recently updated repos to show.
+max_repos: 9
+
+# Repos to hide from the Repositories list (case-insensitive).
+exclude_repos:
+  - d-isreal-devs-github-pages
+  - d-isreal.github.io
+
+# Header navigation.
+nav:
+  - title: About
+    url: "/#about"
+  - title: Repositories
+    url: "/#repos-section"
+  - title: All developers
+    url: "https://github.devs.icllc.cc/#developers"
+  - title: GitHub
+    url: "https://github.com/d-isreal"
+    external: true
+
+# Footer links.
+footer_links:
+  - title: Developers hub
+    url: "https://github.devs.icllc.cc/"
+  - title: www.icllc.cc
+    url: "https://www.icllc.cc/"
+    external: true
+  - title: GitHub
+    url: "https://github.com/d-isreal"
+    external: true
+
+# Files and folders in this repo that should NOT be published.
+# Anything starting with _ or . is already skipped automatically.
+exclude:
+  - README.md
+  - LICENSE
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
